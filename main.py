@@ -80,7 +80,7 @@ def ev(b,w,g,sd):
 def sr(b,w,g,sd,d,al,be):
  global N,AB
  N+=1
- if N>=10000:AB=True;return 0
+ if N>=8000:AB=True;return 0
  mv=gen(b,w,g,sd)
  if not mv:return -MT
  if d<=0 and not mv[0]>>10:return ev(b,w,g,sd)
@@ -119,9 +119,9 @@ def ch(g):
    if abs(a-z)in(7,9):c|=1<<((a+z)//2+((a>>2&1)&((a&3)+(z&3))&1))
   rm.append((s[0]|s[-1]<<5|c<<10,t))
  global N,AB
- best=(0,)+rm[0];od=rm
- for d in range(12):
-  N=0;AB=False;al=-MT-1;ns=[]
+ best=(0,)+rm[0];od=rm;N=0
+ for d in range(14):
+  AB=False;al=-MT-1;ns=[]
   for mv,tx in od:
    nb,nw,ng=ap(b,w,gg,sd,mv)
    s=-sr(nb,nw,ng,1-sd,d,-MT-1,-al)
